@@ -1,0 +1,126 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Para Thaylla</title>
+<meta name="claude:search" content="Página romântica em preto e vinho com carrossel 3D de fotos, vídeo sem som, carta e player de música.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Manrope:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;--ink:#000;--s:#e8eaee;--m:#8b9099;--serif:'Bodoni Moda',Didot,serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--s);font:300 17px/1.7 Manrope,system-ui,sans-serif;overflow-x:hidden;text-align:center}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 40% at 20% 10%,#2a2d35,transparent),radial-gradient(50% 45% at 85% 75%,#20222a,transparent),repeating-linear-gradient(115deg,#ffffff05 0 1px,transparent 1px 7px)}
+canvas{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.1;background:linear-gradient(105deg,#6d727c 10%,#fff 35%,#9aa0aa 52%,#fff 68%,#777c86 90%);background-size:220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 9s ease-in-out infinite alternate;padding-bottom:.12em}
+@keyframes sh{to{background-position:100%}}
+h1{font-size:clamp(4.2rem,19vw,13rem);font-style:italic}h2{font-size:clamp(2.1rem,7vw,3.8rem);margin-bottom:18px}
+section{overflow:hidden;min-height:80svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:70px 20px}
+
+.orb{position:absolute;width:min(92vw,620px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff30;box-shadow:inset 0 0 60px #ffffff0c;transform:rotateX(72deg);animation:o 20s linear infinite;pointer-events:none}
+@keyframes o{to{transform:rotateX(72deg) rotate(360deg)}}.orb:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 18px 5px #fff9;left:14%;top:14%}
+#hero{min-height:94svh;position:relative}
+.msg{max-width:720px;font:400 clamp(1.4rem,4.4vw,2.1rem)/1.6 var(--serif)}
+#stage{perspective:1200px;width:100%;height:calc(var(--w)*1.12 + 90px);--w:min(52vw,320px);touch-action:pan-y;cursor:grab;position:relative}
+#ring{position:absolute;left:50%;top:20px;width:var(--w);height:calc(var(--w)*1.12);margin-left:calc(var(--w)/-2);transform-style:preserve-3d}
+figure{position:absolute;inset:0;padding:2px;border-radius:14px;background:linear-gradient(140deg,#fff,#3b3e46 30%,#cfd3da 65%,#25272d);box-shadow:0 30px 60px #000;-webkit-box-reflect:below 8px linear-gradient(transparent 70%,#0005);transition:filter .3s;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+figure img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;pointer-events:none}
+button{font:500 .95rem Manrope,sans-serif;cursor:pointer;color:#08090b;background:linear-gradient(120deg,#fff,#a9aeb8 50%,#f4f5f7);border:0;border-radius:99px;padding:13px 26px;box-shadow:0 8px 30px #c8ccd533;transition:transform .25s}button:hover{transform:translateY(-3px)}
+.nav{display:flex;gap:14px;margin-top:34px}
+.frame{width:min(100%,380px);padding:10px;border-radius:200px 200px 24px 24px;background:linear-gradient(150deg,#eef0f4,#2b2d33 25%,#777d88 55%,#17181c 80%,#cdd1d8);box-shadow:0 50px 90px #000,0 0 80px #ffffff14}
+video{width:100%;display:block;aspect-ratio:9/16;border-radius:190px 190px 16px 16px;background:#000}
+#pl{width:min(100%,400px);padding:26px;border-radius:30px;background:linear-gradient(160deg,#25272e,#08090b 60%,#1a1c22);border:1px solid #ffffff30;box-shadow:0 50px 90px #000,inset 0 1px 0 #ffffff55;transform-style:preserve-3d;transition:transform .2s}
+.disc{position:relative;margin-bottom:22px}.disc img{width:100%;display:block;border-radius:18px;box-shadow:0 24px 45px #000;transition:.7s}
+#pl:not(.playing) .disc img{transform:scale(.9);filter:grayscale(1) brightness(.6)}
+#pl h3{font:400 1.45rem var(--serif)}small{color:var(--m)}
+.eq{display:flex;justify-content:center;align-items:end;gap:4px;height:28px;margin:14px 0}.eq i{width:4px;height:100%;background:var(--s);transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate;animation-play-state:paused;transform:scaleY(.2)}.playing .eq i{animation-play-state:running}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+input{width:100%;accent-color:#e8eaee;cursor:pointer;height:28px}
+.t{display:flex;justify-content:space-between;color:var(--m);font-size:.8rem;margin-bottom:14px}
+.v{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:.85rem;color:var(--m)}
+#gate{position:fixed;inset:0;z-index:9;background:radial-gradient(circle,#1c1e25,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;transition:opacity 1.2s,transform 1.2s,visibility 1.2s;perspective:900px}
+#gate.off{opacity:0;visibility:hidden;transform:scale(1.15)}#gate p{font:italic 1.8rem var(--serif)}
+#mini{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;padding:10px 18px}
+@media(min-width:900px){#som{flex-direction:row;gap:90px;text-align:left}#som>div:first-child{max-width:380px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--s:#f1e6ea;--m:#b7979f}
+body:before{background:radial-gradient(60% 40% at 15% 8%,#5a0f2a,transparent),radial-gradient(55% 45% at 90% 55%,#3d0a1c,transparent),radial-gradient(60% 40% at 30% 100%,#4a1234,transparent),repeating-linear-gradient(115deg,#ffd6e605 0 1px,transparent 1px 7px)}
+h1,h2{background-image:linear-gradient(105deg,#9c5a6e 10%,#fbe9ee 35%,#c4718c 52%,#f4dde3 68%,#8d4a60 90%)}
+figure{background:linear-gradient(140deg,#f6d3dd,#4a1024 30%,#b96b83 65%,#260812)}
+.frame{background:linear-gradient(150deg,#f3d5de,#3a0c1c 25%,#8c3b55 55%,#19060c 80%,#c98ba0);box-shadow:0 50px 90px #000,0 0 90px #8e1f4540}
+#pl{background:linear-gradient(160deg,#35101d,#0b0306 60%,#240b15);border-color:#e7a2b633}
+button{background:linear-gradient(120deg,#8e2747,#4d0e24);color:#fbe9ee;box-shadow:0 8px 30px #a3305640}
+input{accent-color:#c4587a}.eq i{background:#c4718c}
+#gate{background:radial-gradient(circle,#3a0b1c,#000 70%)}
+#hero{min-height:100svh;padding:24px 16px;gap:8px}#hero h1{font-size:clamp(3.6rem,min(19vw,14svh),10rem)}
+#stage{--w:min(52vw,320px,40svh);height:calc(var(--w)*1.12 + 60px);user-select:none;-webkit-user-select:none}#stage:active{cursor:grabbing}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:end;gap:22px}
+.ctl button{padding:0;width:48px;height:48px;display:grid;place-items:center}.ctl #pp{width:68px;height:68px}
+.ctl svg{width:24px;fill:currentColor}.b,.playing .a{display:none}.playing .b{display:block}
+#env{position:relative;width:min(100%,460px);aspect-ratio:3/2;padding:0;border-radius:10px;perspective:900px;background:linear-gradient(33deg,#d9bfc4 49.8%,transparent 50%) left/50% 100% no-repeat,linear-gradient(-33deg,#d9bfc4 49.8%,transparent 50%) right/50% 100% no-repeat,#ecdbdd;box-shadow:0 30px 70px #000,0 0 90px #8e1f4555}
+#env span{position:absolute;left:0;right:0;bottom:10%;font:italic clamp(1.15rem,5vw,1.6rem) var(--serif);color:#4d0e24}
+.flap{position:absolute;inset:0 0 40% 0;background:linear-gradient(#f4e6e8,#cfadb4);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s}
+.seal{position:absolute;left:calc(50% - 30px);top:calc(60% - 36px);width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:italic 1.6rem var(--serif);color:#f3cdd6;background:radial-gradient(circle at 35% 30%,#a5324f,#4a0a1d 75%);box-shadow:0 4px 10px #0008;transition:.4s;z-index:2}
+.open .flap{transform:rotateX(180deg)}.open .seal{opacity:0;transform:scale(1.6)}
+#carta{scroll-margin-top:60px;display:grid;grid-template-rows:0fr;width:min(100%,680px);visibility:hidden;transition:grid-template-rows 1.2s,visibility 1.2s}#carta>div{overflow:hidden;min-height:0}
+#carta.show{grid-template-rows:1fr;visibility:visible}
+article{margin-top:28px;padding:clamp(28px,7vw,60px) clamp(20px,6vw,56px);text-align:left;color:#3b141f;border-radius:6px;font:400 1.15rem/1.85 var(--serif);background:radial-gradient(circle at 50% 0,#fff8f6,#f0dfdc);box-shadow:inset 0 0 60px #8e1f4522;opacity:0;transform:perspective(900px) rotateX(-18deg) translateY(-30px);transform-origin:top;transition:1.2s .3s}
+.show article{opacity:1;transform:none}article p{margin-bottom:1em}article h2{background:none;color:#6d1532;animation:none;font-size:clamp(1.8rem,6vw,2.6rem)}.sig{font-style:italic;font-size:1.4rem}article button{display:block;margin:24px auto 0}
+.ponte{margin-top:2em;text-align:center;font-style:italic;color:#6d1532}
+#flor{width:min(100%,340px,39.375svh);height:auto;margin:8px auto 2em;border-radius:14px;box-shadow:0 14px 34px #4d0e2440;opacity:0;transform:translateY(24px);transition:opacity 1.4s,transform 1.4s}
+#flor.on{opacity:1;transform:none}
+</style></head><body>
+
+<canvas id="c"></canvas>
+<section id="hero"><h1 class="r">Thaylla</h1><div id="stage" aria-label="Carrossel de fotos, arraste para girar"><div id="ring">
+<figure><img src="foto1.jpg" alt="Thaylla de óculos"></figure><figure><img src="foto2.jpg" alt="Thaylla ao ar livre"></figure><figure><img src="foto3.jpg" alt="Thaylla com a mão no rosto"></figure></div></div>
+<p class="r">Preparei um cantinho especial para você... deslize para descobrir. ♡</p></section>
+<section><p class="msg r">Tem gente que passa e a gente esquece. Você é do tipo que fica: no pensamento, na música que toca e na vontade de guardar cada detalhe seu.</p></section>
+<section><h2 class="r">Você em movimento</h2><div class="frame r"><video id="vid" src="video.mp4" poster="poster.jpg" muted loop playsinline preload="auto"></video></div></section>
+<section id="som"><div class="r"><div id="pl"><div class="disc"><img src="capa.jpg" alt="Capa da música"></div><h3>Me Desculpa Jay-Z (Flauta)</h3><small>Luan, slowed and reverb</small>
+<div class="eq"></div><input id="bar" type="range" min="0" max="164" step=".1" value="0" aria-label="Progresso"><div class="t"><span id="cur">0:00</span><span id="dur">2:44</span></div>
+<div class="ctl"><button id="re" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zm3 7 10-7v14z"/></svg></button><button id="pp" aria-label="Reproduzir"><svg viewBox="0 0 24 24"><path class="a" d="M8 5l11 7-11 7z"/><path class="b" d="M7 5h3.5v14H7zm6.500 0H17v14h-3.500z"/></svg></button><span></span></div></div></div></section>
+<section id="sc"><button id="env" aria-expanded="false"><i class="flap"></i><i class="seal">D</i><span>Para Thaylla, com carinho.</span></button>
+<div id="carta"><div><article><h2>Uma coisa que eu queria te dizer...</h2><p>Thaylla,</p><p>Talvez eu não seja o melhor do mundo com as palavras, mas hoje resolvi deixar um pouquinho de lado a timidez e escrever aquilo que realmente sinto.</p><p>Eu sou o David. Um cara romântico, um pouco performático, que gosta de demonstrar carinho nos detalhes. Gosto de flores, cartinhas, bombons e de fazer pequenas surpresas. Acredito que o amor não deve ficar apenas nas palavras: ele também precisa aparecer nas atitudes.</p><p>E sabe de uma coisa? Mesmo sem fazer tanto tempo que nos conhecemos, eu já me apaixonei por você. Confesso que talvez eu esteja sendo um pouco apressado, mas existe uma coisa sobre mim que quero que você saiba: quando escolho demonstrar o que sinto, não entrego apenas 50%. Eu me entrego por inteiro, com 100% de sinceridade.</p><p>Se dependesse de mim, eu te veria todos os dias. Gostaria de te buscar, passar um tempo contigo, olhar nos seus olhos e aproveitar até os momentos mais simples ao seu lado.</p><p>Às vezes tenho receio de parecer emocionado demais. Afinal, vivemos numa geração em que demonstrar muito interesse parece ser um erro, em que as pessoas fazem joguinhos, demoram para responder de propósito e fingem não sentir. Mas, sinceramente, não quero viver assim.</p><p>Sou um cara tranquilo, gente boa, que gosta de demonstrar quando alguém é importante. Não quero fingir indiferença quando, na verdade, tenho vontade de demonstrar carinho.</p><p>Preparei tudo isso porque acredito que você merece receber carinho, atenção e cuidado.</p><p>Não sei exatamente o que a vida já fez você enfrentar, nem quais experiências fizeram você criar certas barreiras. Mas não quero chegar prometendo consertar tudo ou apagar seu passado. Quero ser alguém com quem você possa respirar tranquila, alguém que te ofereça paz, respeito, segurança e motivos para sorrir.</p><p>Talvez eu não seja o melhor em demonstrar sentimentos o tempo inteiro, mas me esforço. Eu presto atenção nos detalhes. Não reparei em você somente pela sua beleza. O que me chamou a atenção foi seu coração, sua sensibilidade e até aqueles momentos em que você tenta esconder suas fragilidades.</p><p>Percebo que, às vezes, por trás de uma pessoa que canta, sorri e parece estar bem, também existe alguém que carrega preocupações e sentimentos que nem sempre consegue explicar.</p><p>E eu queria que você soubesse que não precisa ser forte o tempo inteiro comigo.</p><p>Também já sofri bastante com relacionamentos. Já tive minhas decepções, meus momentos difíceis e minhas quedas. Mas continuo de pé. Não quero que minhas experiências ruins me impeçam de viver algo bonito com alguém especial.</p><p>Tenho sonhos, Thaylla. Muitos deles.</p><p>Quero trabalhar, crescer, conquistar minhas coisas e construir um futuro de verdade. Quero ter minha casa, formar uma família, quem sabe um dia ter um bebê, e compartilhar as conquistas com alguém que esteja ao meu lado.</p><p>Não estou dizendo que precisamos correr para chegar a esse futuro. Não quero te assustar nem colocar peso sobre seus ombros. Só estou mostrando um pouco de como penso e do que desejo construir na minha vida.</p><p>Atualmente estou trabalhando, juntando meu dinheiro e correndo atrás dos meus sonhos. E, se um dia nossos caminhos realmente se tornarem um só, quero poder realizar sonhos ao seu lado também.</p><p>Sei que talvez você diga que não precisa de ajuda, e eu sei que você não é uma pessoa interesseira. Mas quero que entenda que, quando gosto de alguém, também gosto de cuidar, apoiar e fazer o possível para ver essa pessoa bem.</p><p>Não quero ser insistente, nem ultrapassar seus limites. Sei que nem sempre fui ensinado da maneira certa a demonstrar tudo isso, mas estou aprendendo. Tento melhorar, respeitar o espaço do outro e encontrar o equilíbrio entre demonstrar carinho e não exagerar.</p><p>E tem uma coisa que gostaria que você guardasse:</p><p>Não precisa procurar perfeição em mim. Eu também tenho defeitos, também erro e tenho coisas para aprender. Mas posso te oferecer sinceridade, respeito, lealdade e vontade de fazer dar certo.</p><p>Espero que você receba essa surpresa com o mesmo carinho com que preparei cada detalhe.</p><p>Talvez o amor da sua vida não apareça fazendo promessas enormes. Talvez ele apareça aos poucos, demonstrando nas pequenas atitudes que realmente quer estar presente.</p><p>E quem sabe esse alguém esteja aqui, esperando a oportunidade de te mostrar isso.</p><p>Eu te amo, te quero e gosto de imaginar a possibilidade de viver momentos lindos ao seu lado.</p><p>Quero estar no seu abraço, encontrar aconchego no seu afago e fazer você sentir que existe alguém que escolhe ficar, não apenas quando tudo está bonito, mas também quando os dias não são tão fáceis.</p><p>Não sei se consegui colocar tudo em palavras, mas escrevi com o coração.</p><p class="ponte">Se as palavras não fossem suficientes, eu queria que você também recebesse um pouquinho desse carinho em forma de flor.</p><video id="flor" src="flor.mp4" poster="poster-flor.jpg" muted loop playsinline preload="auto" aria-label="David mostrando uma flor"></video><p class="sig">Com todo meu carinho,<br>David.</p><p><em>Uma pessoa que talvez tenha chegado de repente, mas que tem uma vontade enorme de fazer parte de momentos bonitos da sua vida.</em></p><button id="fechar">Fechar carta</button></article></div></div></section>
+<section><h2 class="r">E no fim,<br>é sobre você.</h2><p class="msg r">Que nunca te falte quem repare no seu sorriso, na sua graça e no seu jeito. Eu reparo.</p></section>
+<audio id="au" src="musica.mp3" loop preload="auto"></audio>
+<script>
+const $=i=>document.getElementById(i),au=$('au'),bar=$('bar'),pl=$('pl'),vid=$('vid');
+const play=()=>au.play().catch(()=>{});
+play();
+const ev=['click','touchend','keydown'],first=e=>{if(e.target.closest&&e.target.closest('#pl'))return;au.play().then(()=>ev.forEach(n=>removeEventListener(n,first))).catch(()=>{})};
+ev.forEach(n=>addEventListener(n,first));au.addEventListener('playing',()=>ev.forEach(n=>removeEventListener(n,first)),{once:true});
+$('pp').onclick=()=>au.paused?play():au.pause();
+au.onplay=au.onpause=()=>{const p=!au.paused;pl.classList.toggle('playing',p);$('pp').setAttribute('aria-label',p?'Pausar':'Reproduzir')};
+const fm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+au.onloadedmetadata=()=>{bar.max=au.duration;$('dur').textContent=fm(au.duration)};
+au.ontimeupdate=()=>{bar.value=au.currentTime;$('cur').textContent=fm(au.currentTime)};
+bar.oninput=()=>au.currentTime=+bar.value;
+$('re').onclick=()=>{au.currentTime=0;play()};
+document.querySelector('.eq').innerHTML=Array.from({length:22},(_,i)=>`<i style="animation-delay:-${(i*.37%1).toFixed(2)}s"></i>`).join('');
+vid.muted=true;
+const flor=$('flor');flor.muted=true;
+new IntersectionObserver(([e])=>{flor.classList.toggle('on',e.isIntersecting);e.isIntersecting?flor.play().catch(()=>{}):flor.pause()},{threshold:.25}).observe(flor);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.15});
+document.querySelectorAll('.r').forEach(e=>io.observe(e));
+new IntersectionObserver(([e])=>e.isIntersecting?vid.play().catch(()=>{}):vid.pause(),{threshold:.3}).observe(vid);
+const figs=[...document.querySelectorAll('figure')],stage=$('stage');let a=0,v=0,drag=null,when=0,last=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function spin(t){const d=Math.min(t-last,50);last=t;
+if(drag===null){a+=v*d;v*=Math.exp(-d/(still?80:600))}
+const w=figs[0].offsetWidth,R=w*(innerWidth<600?.55:.8);
+figs.forEach((f,i)=>{const g=(a+i*120)*Math.PI/180,z=Math.cos(g);
+f.style.transform=`translate3d(${Math.sin(g)*R}px,0,${(z-1)*R*.8}px) rotateY(${-Math.sin(g)*38}deg)`;
+f.style.zIndex=Math.round((z+1)*100);f.style.filter=`brightness(${.35+.65*Math.max(0,z)})`;f.style.backfaceVisibility='visible'});
+requestAnimationFrame(spin)}
+$('ring').style.transformStyle='flat';requestAnimationFrame(spin);
+stage.onpointerdown=e=>{drag=e.clientX;when=e.timeStamp;v=0;stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(drag===null)return;const s=(e.clientX-drag)*.4;a+=s;v=Math.max(-1,Math.min(1,s/Math.max(8,e.timeStamp-when)));drag=e.clientX;when=e.timeStamp};
+stage.onpointerup=e=>{if(e.timeStamp-when>100)v=0;drag=null};stage.onpointercancel=()=>{drag=null;v=0};
+const env=$('env'),carta=$('carta');let tm;
+env.onclick=()=>{const o=!env.classList.contains('open');env.classList.toggle('open',o);env.setAttribute('aria-expanded',o);clearTimeout(tm);
+if(o)tm=setTimeout(()=>{carta.classList.add('show');carta.scrollIntoView({behavior:'smooth',block:'start'})},800);else carta.classList.remove('show')};
+$('fechar').onclick=()=>{env.click();env.scrollIntoView({behavior:'smooth',block:'center'})};
+pl.onpointermove=e=>{if(e.pointerType!=='mouse'||e.target.tagName==='INPUT')return;const r=pl.getBoundingClientRect();pl.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*8}deg)`};
+pl.onpointerleave=()=>pl.style.transform='';
+const c=$('c'),x=c.getContext('2d'),P=Array.from({length:60},()=>[Math.random(),Math.random(),Math.random()*1.6+.3]);
+function dust(t){if(c.width!==innerWidth){c.width=innerWidth;c.height=innerHeight}x.clearRect(0,0,c.width,c.height);
+P.forEach(([px,py,r])=>{x.fillStyle=`rgba(232,150,175,${.15+.25*Math.abs(Math.sin(t/1400+px*9))})`;x.beginPath();x.arc(px*c.width,((py-(still?0:t*r/90000))%1+1)%1*c.height,r,0,7);x.fill()});requestAnimationFrame(dust)}
+requestAnimationFrame(dust);
+</script></body></html>
